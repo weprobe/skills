@@ -1,0 +1,15 @@
+{
+  "name": "weprobe-skills",
+  "owner": { "name": "WeProbe" },
+  "metadata": { "description": "Three small skills for people who hand real work to Claude Code.", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "weprobe-skills",
+      "description": "skill-check, plain-words and clean-handoff.",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": ["./skill-check", "./plain-words", "./clean-handoff"]
+    }
+  ]
+}
