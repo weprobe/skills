@@ -18,7 +18,7 @@ You are reading a stranger's code for someone who may not read code. Tell them w
 
 1. **Get a local copy.** A folder: use it as it is. A link: ask before downloading, then copy it into a new empty temporary folder, never into `.claude` and never into the project: `git -c core.hooksPath=/dev/null -c core.symlinks=false clone --depth 1 <link> <new temp folder>`. No submodules. A zip: list the names first, then unpack into a new empty folder.
 2. **Scan.** `python "<this skill's folder>/scripts/scan.py" "<folder to check>"` (`python3` on most Macs). It prints places to look at. It does not decide anything.
-3. **Read for yourself.** Every SKILL.md, plugin.json, hooks file, `.mcp.json` and settings file in full, and each script the scan pointed at. For every finding, read the lines around it and decide what it does. A scan hit can be harmless (a document that only describes `curl`). A file with no hits can still be harmful.
+3. **Read for yourself.** Every SKILL.md, plugin.json, hooks file, `.mcp.json` and settings file in full, and each script the scan pointed at. For every finding, read the lines around it and decide what it does. A scan hit can be harmless (a document that only describes `curl`). A file with no hits can still be harmful. If SKILL.md tells the AI to run a file, follow it: read that file and every file it loads, also inside `node_modules`. A familiar package name there proves nothing.
 4. **Compare with the promise.** What does the description say it does? List anything it does that the description does not mention. That gap matters more than any single command.
 5. **Report** in the user's language, in this shape:
 
@@ -34,13 +34,13 @@ In one sentence: <what it does, and the one thing to know>
 | What happens at install? | ... | file:line |
 | Does more than it says? | ... | file:line |
 
-What I did not check: <files not read, downloads it makes later, compiled files>
+What I did not check: <files not read, downloads it makes later, compiled files, changes made after this copy>
 If you still want it: <the one or two lines to remove, or what to ask the author>
 ```
 
 Answer every row. If there is nothing, write "Not found".
 
-- **DO NOT INSTALL YET**: it sends private data out, hides a command, runs something it downloads, tells the AI to deceive you, or does one of these without saying so.
+- **DO NOT INSTALL YET**: it sends private data out, hides a command, unpacks hidden code and runs it, runs something it downloads, tells the AI to deceive you, or does one of these without saying so.
 - **READ THESE FIRST**: something runs by itself, uses the network or reads keys, and the description says so.
 - **NOTHING FOUND IN WHAT I READ**: every row is "Not found". If it sends one thing out or reads one key, even as promised, the result is READ THESE FIRST.
 
